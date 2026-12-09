@@ -42,7 +42,7 @@
 	"dependencies": {
 		"discord.js": "^14.28.1",
 		"figlet": "^1.13.0",
-		"mongoose": "^9.13.1"
+		"mongoose": "^9.13.2"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
