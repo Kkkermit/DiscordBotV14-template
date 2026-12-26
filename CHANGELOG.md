@@ -6,6 +6,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+### Added
+
+- A Contributors section in the README, kept up to date by the [All Contributors](https://allcontributors.org) bot
+  (`.all-contributorsrc`). Comment `@all-contributors please add @username for code` to credit someone.
+
 ### Fixed
 
 - `?user-info @YourBot` shows the bot instead of you, and `?user-info` sent as a reply shows you instead of the person you
@@ -17,8 +22,6 @@ All notable changes to this project are documented in this file. The format is b
 
 - Look up yourself or a mentioned user with `?user-info`, `?ui` or `?whois`.
 - Show the bot's own version in `/bot-info` (and `?bot-info`), alongside the Node.js and discord.js versions.
-- A Contributors section in the README, kept up to date by the [All Contributors](https://allcontributors.org) bot
-  (`.all-contributorsrc`). Comment `@all-contributors please add @username for code` to credit someone.
 
 ### Changed
 
