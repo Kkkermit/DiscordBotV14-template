@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
+- Tests for the `embeds.js` and `files.js` helpers.
 - An `Avatar` user context menu command that replies with an embed of the user's avatar.
 - A Writing commands guide on the documentation website (`website/src/content/docs/guides/commands.mdx`), with its own
   Guides section in the sidebar.

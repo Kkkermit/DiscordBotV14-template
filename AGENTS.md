@@ -273,6 +273,8 @@ Tests mirror `src/`: the test for `src/lib/format.js` is `test/lib/format.test.j
 | `lib/banner.test.js`               | figlet rendering, wrapping, the plain-text fallback and the printed summary.                                                                                   |
 | `lib/commandLogger.test.js`        | Log channel embeds with mentions disabled and escaping, pausing after Discord errors, retrying after network errors.                                           |
 | `lib/cooldowns.test.js`            | `CooldownManager.consume` and `sweep`.                                                                                                                         |
+| `lib/embeds.test.js`               | `createEmbed` colour and footer, `createNoticeEmbed` default red and custom colour.                                                                            |
+| `lib/files.test.js`                | `findJsFiles` (recursive, sorted, skips `_`, missing folder) and `getCategory`.                                                                                |
 | `lib/format.test.js`               | `formatDuration`, `truncate`, `joinLines`, `formatMessage`, `escapeCodeBlock`.                                                                                 |
 | `lib/logger.test.js`               | Output format, ordering, colours, error stacks, levels shared with children, `supportsColor`.                                                                  |
 | `lib/prefix.test.js`               | `parsePrefixCommand` and `getPrefixes`.                                                                                                                        |
