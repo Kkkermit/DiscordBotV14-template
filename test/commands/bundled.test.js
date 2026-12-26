@@ -5,6 +5,8 @@ const {
 	Collection,
 	ComponentType,
 	ContextMenuCommandBuilder,
+	InteractionContextType,
+	MessageFlags,
 	SlashCommandBuilder,
 	embedLength,
 } = require('discord.js');
@@ -209,6 +211,73 @@ describe('slash commands', () => {
 		const [row] = interaction.edits[0].components;
 		assert.equal(row.components[0].data.type, ComponentType.Button);
 		assert.equal(row.components[0].data.disabled, true);
+	});
+
+	const createGuild = (overrides = {}) => ({
+		id: GUILD_ID,
+		name: 'Test Server',
+		iconURL: () => 'https://example.com/icon.png',
+		ownerId: DEVELOPER_ID,
+		memberCount: 42,
+		createdAt: new Date('2024-01-01T00:00:00Z'),
+		channels: {
+			cache: new Collection([
+				['general', { isThread: () => false }],
+				['voice', { isThread: () => false }],
+				['thread', { isThread: () => true }],
+			]),
+		},
+		roles: {
+			cache: new Collection([GUILD_ID, 'moderator'].map((id) => [id, { id }])), // @everyone has the server's ID.
+		},
+		premiumTier: 2,
+		premiumSubscriptionCount: 7,
+		...overrides,
+	});
+
+	it('/server-info describes the server and is only offered in servers', needsSlash('server-info'), async (t) => {
+		const client = createClient();
+		t.after(() => client.destroy());
+		const interaction = createInteraction('server-info');
+		interaction.guild = createGuild();
+		const command = client.slashCommands.get('server-info');
+
+		await command.execute(interaction, client);
+		const embed = embedOf(interaction.replies[0]);
+		assert.equal(embed.author.name, 'Test Server');
+		assert.equal(embed.thumbnail.url, 'https://example.com/icon.png');
+		assert.deepEqual(Object.fromEntries(embed.fields.map(({ name, value }) => [name, value])), {
+			Owner: `<@${DEVELOPER_ID}>`,
+			Members: '`42`',
+			Created: '<t:1704067200:R>',
+			Channels: '`2`',
+			Roles: '`1`',
+			Boosts: 'Level `2` • `7` boosts',
+		});
+		assert.deepEqual(command.data.toJSON().contexts, [InteractionContextType.Guild]);
+	});
+
+	it('/server-info works without an icon and boosts', needsSlash('server-info'), async (t) => {
+		const client = createClient();
+		t.after(() => client.destroy());
+		const interaction = createInteraction('server-info');
+		interaction.guild = createGuild({ iconURL: () => null, premiumTier: 0, premiumSubscriptionCount: null });
+
+		await client.slashCommands.get('server-info').execute(interaction, client);
+		const embed = embedOf(interaction.replies[0]);
+		assert.ok(!embed.thumbnail);
+		assert.equal(embed.fields.at(-1).value, 'Level `0` • `0` boosts');
+	});
+
+	it('/server-info says so when the bot is not in the server', needsSlash('server-info'), async (t) => {
+		const client = createClient();
+		t.after(() => client.destroy());
+		const interaction = createInteraction('server-info');
+		interaction.guild = null;
+
+		await client.slashCommands.get('server-info').execute(interaction, client);
+		assert.match(interaction.replies[0].content, /member of this server/);
+		assert.equal(interaction.replies[0].flags, MessageFlags.Ephemeral);
 	});
 
 	it('/user-info shows server details for members', needsSlash('user-info'), async (t) => {
