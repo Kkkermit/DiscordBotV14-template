@@ -8,6 +8,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
+- Look up yourself or a mentioned user with `?user-info`, `?ui` or `?whois`.
+
 - Show the bot's own version in `/bot-info` (and `?bot-info`), alongside the Node.js and discord.js versions.
 
 ## 4.1.0 - 2026-11-26
