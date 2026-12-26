@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+### Added
+
+- An `Avatar` user context menu command that replies with an embed of the user's avatar.
+
 ## 4.2.2 - 2026-12-26
 
 ### Changed

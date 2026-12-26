@@ -189,6 +189,7 @@ skipped, so shared helpers can live next to commands.
 | `slash/utility/help.js`    | `/help [command]`: list (`createSlashHelpEmbed`) or details (`createSlashCommandEmbed`). Autocomplete of visible command names (max 25). |
 | `slash/info/bot-info.js`   | `/bot-info`: `createBotInfoPayload` + `collectRefreshClicks` (refresh button for 60 s, only the caller can press it). Cooldown 10 s.     |
 | `slash/info/user-info.js`  | `/user-info [user]`: `createUserInfoPayload` with the chosen user (or the caller) and their member, if they are in the server.           |
+| `slash/info/avatar.js`     | `Avatar` (user context menu): replies with an embed showing the user's avatar at 1024px.                                                 |
 | `prefix/utility/ping.js`   | `?ping` (`latency`). Cooldown 5 s.                                                                                                       |
 | `prefix/utility/uptime.js` | `?uptime` (`botuptime`).                                                                                                                 |
 | `prefix/utility/help.js`   | `?help [command]` (`h`, `commands`). Unknown names are echoed without backticks and with `allowedMentions: { parse: [] }`.               |

@@ -152,6 +152,20 @@ describe('slash commands', () => {
 		assert.match(embedOf(detail.replies[0]).fields[0].value, /right-click menu/);
 	});
 
+	it('Avatar shows the target user avatar from the context menu', needsSlash('Avatar'), async (t) => {
+		const client = createClient();
+		t.after(() => client.destroy());
+		const target = createUser('100000000000000009', 'someone');
+		const interaction = createInteraction('Avatar');
+		interaction.isContextMenuCommand = () => true;
+		interaction.targetUser = target;
+
+		await client.slashCommands.get('Avatar').execute(interaction, client);
+		const embed = embedOf(interaction.replies[0]);
+		assert.equal(embed.title, 'someone');
+		assert.equal(embed.image.url, target.displayAvatarURL({ size: 1024 }));
+	});
+
 	it('/bot-info shows the bot version', needsSlash('bot-info'), async (t) => {
 		const client = createClient();
 		t.after(() => client.destroy());
