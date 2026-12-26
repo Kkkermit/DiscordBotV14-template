@@ -142,7 +142,8 @@ User guides: `getting-started.md`, `commands.md`, `events.md`, `configuration.md
 `troubleshooting.md`. `docs/assets/` holds `banner.svg` (README banner),
 `console.png` (screenshot of the startup console) and `social-preview.png` (1280×640 image to upload under
 **Settings → Social preview** on GitHub). Update the guides whenever behaviour, settings or commands change.
-`getting-started.md` covers the same setup as the docs site's `setup/` pages: change both together.
+`getting-started.md` covers the same setup as the docs site's `setup/` pages, and `commands.md` the same as its
+`guides/commands.mdx` page: change both together.
 
 ### `website/`
 
@@ -364,7 +365,7 @@ module.exports = {
 | Add an event             | New file in `src/events/<category>/`. If it needs another gateway intent, add it in `src/client.js` and document it in `docs/events.md`.                                                                                                                                                     |
 | Add a `config.js` option | `src/config.js` (with a comment), a check in `src/lib/validateConfig.js`, a test in `test/lib/validateConfig.test.js`, and `docs/configuration.md`.                                                                                                                                          |
 | Add an env variable      | `parseEnv` in `src/env.js`, `.env.example`, `FIELDS` in `scripts/setup-env.js` if users should be asked, tests, `docs/configuration.md`, the README table.                                                                                                                                   |
-| Add a helper             | `src/lib/<name>.js` plus `test/lib/<name>.test.js`. Document it in `docs/commands.md` ("Useful helpers") if command authors should use it.                                                                                                                                                   |
+| Add a helper             | `src/lib/<name>.js` plus `test/lib/<name>.test.js`. Document it under "Useful helpers" in `docs/commands.md` and `website/src/content/docs/guides/commands.mdx` if command authors should use it.                                                                                            |
 | Add a Mongoose model     | `src/database/models/<Name>.js`. Check `isDatabaseConnected()` in commands that need it, since the database is optional.                                                                                                                                                                     |
 | Change behaviour         | Update tests, the relevant `docs/` guide, `README.md` if affected, and add a line under `## Unreleased` in `CHANGELOG.md`.                                                                                                                                                                   |
 | Cut a release            | Ask Claude Code to release (the `release` skill), or by hand: `npm run prepare-release <type>` on `develop`, commit it on `release/<version>`, pull request into `develop`, then a pull request from `develop` into `main` merged with a merge commit. See `docs/branching-and-releases.md`. |

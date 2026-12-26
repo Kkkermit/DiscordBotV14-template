@@ -253,24 +253,25 @@ module.exports = {
 
 ### Context menu commands
 
-Context menu commands appear when right-clicking a user or a message. Put them in the slash folder with a
-`ContextMenuCommandBuilder`:
+Context menu commands appear under **Apps** when right-clicking a user or a message. Put them in the slash folder
+with a `ContextMenuCommandBuilder`. The bundled `Avatar` command
+([`src/commands/slash/info/avatar.js`](https://github.com/Kkkermit/DiscordBotV14-template/blob/main/src/commands/slash/info/avatar.js))
+is one for users. This one is for messages and replies with the message's link:
 
 ```js
-// src/commands/slash/info/avatar.js
+// src/commands/slash/info/message-link.js
 const { ApplicationCommandType, ContextMenuCommandBuilder, MessageFlags } = require('discord.js');
 
 module.exports = {
-  data: new ContextMenuCommandBuilder().setName('Avatar').setType(ApplicationCommandType.User),
+  data: new ContextMenuCommandBuilder().setName('Message link').setType(ApplicationCommandType.Message),
 
   async execute(interaction) {
-    await interaction.reply({
-      content: interaction.targetUser.displayAvatarURL({ size: 1024 }),
-      flags: MessageFlags.Ephemeral,
-    });
+    await interaction.reply({ content: interaction.targetMessage.url, flags: MessageFlags.Ephemeral });
   },
 };
 ```
+
+Unlike slash commands, context menu names can use capitals and spaces, and they have no description.
 
 ## Prefix commands
 
