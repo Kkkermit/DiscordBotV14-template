@@ -103,13 +103,14 @@ When the bot starts, it checks your settings, loads every command and event, and
 
 These commands are included, ready to change or delete:
 
-| Slash command | Prefix command                      | What it does                                       |
-| ------------- | ----------------------------------- | -------------------------------------------------- |
-| `/help`       | `?help [command]` (`h`, `commands`) | Lists the commands, or shows details about one.    |
-| `/ping`       | `?ping` (`latency`)                 | Shows the round trip and WebSocket latency.        |
-| `/uptime`     | `?uptime` (`botuptime`)             | Shows how long the bot has been online.            |
-| `/bot-info`   | `?bot-info` (`bi`, `botinfo`)       | Bot statistics, with a refresh button.             |
-| `/user-info`  | `?user-info` (`ui`, `whois`)        | Information about a user and their server profile. |
+| Slash command               | Prefix command                      | What it does                                       |
+| --------------------------- | ----------------------------------- | -------------------------------------------------- |
+| `/help`                     | `?help [command]` (`h`, `commands`) | Lists the commands, or shows details about one.    |
+| `/ping`                     | `?ping` (`latency`)                 | Shows the round trip and WebSocket latency.        |
+| `/uptime`                   | `?uptime` (`botuptime`)             | Shows how long the bot has been online.            |
+| `/bot-info`                 | `?bot-info` (`bi`, `botinfo`)       | Bot statistics, with a refresh button.             |
+| `/user-info`                | `?user-info` (`ui`, `whois`)        | Information about a user and their server profile. |
+| `Avatar` (right-click menu) | —                                   | Shows the user's avatar.                           |
 
 The bot also introduces itself when a message only mentions it, and `@YourBot ping` works as a prefix too.
 
