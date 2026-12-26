@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+### Added
+
+- Tests for the `embeds.js` and `files.js` helpers.
+
 ## 4.2.2 - 2026-12-26
 
 ### Changed
