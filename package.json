@@ -1,6 +1,6 @@
 {
 	"name": "discordbotv14-template",
-	"version": "4.1.0",
+	"version": "4.2.0",
 	"private": true,
 	"description": "A beginner-friendly discord.js v14 bot template with slash commands, prefix commands, events and optional MongoDB support.",
 	"keywords": [
@@ -42,16 +42,16 @@
 	"dependencies": {
 		"discord.js": "^14.28.1",
 		"figlet": "^1.13.0",
-		"mongoose": "^9.13.1"
+		"mongoose": "^9.13.6"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"eslint": "^10.15.0",
-		"eslint-config-prettier": "^10.1.8",
-		"globals": "^17.14.0",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"globals": "^17.15.0",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.6.2",
-		"prettier": "^3.10.1"
+		"lint-staged": "^17.7.0",
+		"prettier": "^3.10.2"
 	},
 	"lint-staged": {
 		"*.js": [

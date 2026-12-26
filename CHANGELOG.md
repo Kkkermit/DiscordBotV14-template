@@ -6,11 +6,24 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+### Fixed
+
+- `?user-info @YourBot` shows the bot instead of you, and `?user-info` sent as a reply shows you instead of the person you
+  replied to. `?help user-info` now shows how to use it.
+
+## 4.2.0 - 2026-12-26
+
 ### Added
 
+- Look up yourself or a mentioned user with `?user-info`, `?ui` or `?whois`.
 - Show the bot's own version in `/bot-info` (and `?bot-info`), alongside the Node.js and discord.js versions.
 - A Contributors section in the README, kept up to date by the [All Contributors](https://allcontributors.org) bot
   (`.all-contributorsrc`). Comment `@all-contributors please add @username for code` to credit someone.
+
+### Changed
+
+- Updated mongoose to 9.13.6, and the development tools (ESLint, Prettier, lint-staged, globals and
+  eslint-config-prettier) to their latest versions. The docs site uses sharp 0.35.6.
 
 ## 4.1.0 - 2026-11-26
 
