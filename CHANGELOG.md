@@ -6,6 +6,18 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## 4.2.1 - 2026-12-26
+
+### Added
+
+- A Contributors section in the README, kept up to date by the [All Contributors](https://allcontributors.org) bot
+  (`.all-contributorsrc`). Comment `@all-contributors please add @username for code` to credit someone.
+
+### Fixed
+
+- `?user-info @YourBot` shows the bot instead of you, and `?user-info` sent as a reply shows you instead of the person you
+  replied to. `?help user-info` now shows how to use it.
+
 ## 4.2.0 - 2026-12-26
 
 ### Added
