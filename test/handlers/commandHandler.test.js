@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { describe, it } = require('node:test');
+const { ApplicationCommandType } = require('discord.js');
 const {
 	loadCommands,
 	loadPrefixCommands,
@@ -49,6 +50,8 @@ describe('the bundled commands', () => {
 			assert.ok(command.description, `${command.name} has no description`);
 		}
 		for (const command of loadSlashCommands().commands.values()) {
+			// Context menu commands have no description in Discord.
+			if (command.data.toJSON().type !== ApplicationCommandType.ChatInput) continue;
 			assert.ok(command.data.description, `/${command.data.name} has no description`);
 		}
 	});
