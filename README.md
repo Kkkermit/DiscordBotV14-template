@@ -13,7 +13,7 @@
   <a href="https://prettier.io"><img alt="Code style: Prettier" src="https://img.shields.io/badge/code_style-prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black"></a>
   <a href="https://discord.gg/xcMVwAVjSD"><img alt="Support server" src="https://img.shields.io/badge/Discord-Get_help-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
   <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-<a href="#contributors"><img alt="All contributors" src="https://img.shields.io/badge/all_contributors-4-5865F2?style=for-the-badge"></a>
+<a href="#contributors"><img alt="All contributors" src="https://img.shields.io/badge/all_contributors-5-5865F2?style=for-the-badge"></a>
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 </p>
 
@@ -258,6 +258,7 @@ ideas, bug reports, reviews. See [Getting credit](CONTRIBUTING.md#getting-credit
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/cayne469"><img src="https://avatars.githubusercontent.com/u/18515210?v=4&size=100" width="100px" height="100px" alt="cayne469"/><br /><sub><b>cayne469</b></sub></a><br /><a href="https://github.com/Kkkermit/DiscordBotV14-template/commits?author=cayne469" title="Code">💻</a> <a href="https://github.com/Kkkermit/DiscordBotV14-template/commits?author=cayne469" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/jeremyjpj0916"><img src="https://avatars.githubusercontent.com/u/31913027?v=4&size=100" width="100px" height="100px" alt="jeremyjpj0916"/><br /><sub><b>jeremyjpj0916</b></sub></a><br /><a href="https://github.com/Kkkermit/DiscordBotV14-template/commits?author=jeremyjpj0916" title="Code">💻</a> <a href="https://github.com/Kkkermit/DiscordBotV14-template/commits?author=jeremyjpj0916" title="Tests">⚠️</a> <a href="https://github.com/Kkkermit/DiscordBotV14-template/commits?author=jeremyjpj0916" title="Documentation">📖</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Kartikey22196"><img src="https://avatars.githubusercontent.com/u/266803699?v=4&size=100" width="100px" height="100px" alt="Kartikey22196"/><br /><sub><b>Kartikey22196</b></sub></a><br /><a href="https://github.com/Kkkermit/DiscordBotV14-template/commits?author=Kartikey22196" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/OussamaBouali88"><img src="https://avatars.githubusercontent.com/u/193348165?v=4&size=100" width="100px" height="100px" alt="OussamaBouali88"/><br /><sub><b>OussamaBouali88</b></sub></a><br /><a href="https://github.com/Kkkermit/DiscordBotV14-template/commits?author=OussamaBouali88" title="Code">💻</a> <a href="https://github.com/Kkkermit/DiscordBotV14-template/commits?author=OussamaBouali88" title="Tests">⚠️</a> <a href="https://github.com/Kkkermit/DiscordBotV14-template/commits?author=OussamaBouali88" title="Documentation">📖</a></td>
     </tr>
   </tbody>
 </table>
