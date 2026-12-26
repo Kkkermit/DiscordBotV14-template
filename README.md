@@ -105,7 +105,7 @@ These commands are included, ready to change or delete:
 | `/ping`       | `?ping` (`latency`)                 | Shows the round trip and WebSocket latency.        |
 | `/uptime`     | `?uptime` (`botuptime`)             | Shows how long the bot has been online.            |
 | `/bot-info`   | `?bot-info` (`bi`, `botinfo`)       | Bot statistics, with a refresh button.             |
-| `/user-info`  |                                     | Information about a user and their server profile. |
+| `/user-info`  | `?user-info` (`ui`, `whois`)        | Information about a user and their server profile. |
 
 The bot also introduces itself when a message only mentions it, and `@YourBot ping` works as a prefix too.
 
