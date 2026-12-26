@@ -6,6 +6,20 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## 4.3.0 - 2026-12-26
+
+### Added
+
+- An `Avatar` user context menu command that replies with an embed of the user's avatar (#45, by OussamaBouali88).
+- `/server-info` shows the server's owner, members, age, channels, roles and boosts (#49, by Kartikey22196).
+- A Writing commands guide on the documentation website (`website/src/content/docs/guides/commands.mdx`), with its own
+  Guides section in the sidebar (#47, by OussamaBouali88).
+- Tests for the `embeds.js` and `files.js` helpers (#44, by OussamaBouali88).
+
+### Changed
+
+- `/ping` and `?ping` build their embed in one place, `src/lib/ping.js` (#43, by OussamaBouali88).
+
 ## 4.2.2 - 2026-12-26
 
 ### Changed

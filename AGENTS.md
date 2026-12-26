@@ -142,22 +142,23 @@ User guides: `getting-started.md`, `commands.md`, `events.md`, `configuration.md
 `troubleshooting.md`. `docs/assets/` holds `banner.svg` (README banner),
 `console.png` (screenshot of the startup console) and `social-preview.png` (1280×640 image to upload under
 **Settings → Social preview** on GitHub). Update the guides whenever behaviour, settings or commands change.
-`getting-started.md` covers the same setup as the docs site's `setup/` pages: change both together.
+`getting-started.md` covers the same setup as the docs site's `setup/` pages, and `commands.md` the same as its
+`guides/commands.mdx` page: change both together.
 
 ### `website/`
 
 The documentation site, built with [Starlight](https://starlight.astro.build) (Astro). It's independent of the bot:
 own `package.json` (`"type": "module"`), own `package-lock.json`, not in the Docker image.
 
-| File                     | Purpose                                                                                                                                                                                                                  |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `astro.config.mjs`       | `SITE` + `BASE` (`https://kkkermit.github.io` + `/DiscordBotV14-template`), title, logo, social links, edit links, `customCss`, **sidebar**.                                                                             |
-| `src/content.config.mjs` | The `docs` collection (`docsLoader` + `docsSchema`).                                                                                                                                                                     |
-| `src/content/docs/`      | The pages (MDX): `index.mdx` (splash home), `setup/` (quick start, prerequisites, create a bot, installation, configuration, first run), `extras/` (database, Docker), `help/` (troubleshooting, next steps), `404.mdx`. |
-| `src/styles/custom.css`  | Blurple accent for both themes, home page glow, card hover, rounded asides and images, `<kbd>`, long-word wrapping.                                                                                                      |
-| `src/assets/`            | `logo.svg` (the robot from the README banner) and `console.png` (startup screenshot).                                                                                                                                    |
-| `public/`                | `favicon.svg` and `social-preview.png` (the `og:image`).                                                                                                                                                                 |
-| `README.md`              | How to run, write and publish the site.                                                                                                                                                                                  |
+| File                     | Purpose                                                                                                                                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `astro.config.mjs`       | `SITE` + `BASE` (`https://kkkermit.github.io` + `/DiscordBotV14-template`), title, logo, social links, edit links, `customCss`, **sidebar**.                                                                                                           |
+| `src/content.config.mjs` | The `docs` collection (`docsLoader` + `docsSchema`).                                                                                                                                                                                                   |
+| `src/content/docs/`      | The pages (MDX): `index.mdx` (splash home), `setup/` (quick start, prerequisites, create a bot, installation, configuration, first run), `extras/` (database, Docker), `guides/` (writing commands), `help/` (troubleshooting, next steps), `404.mdx`. |
+| `src/styles/custom.css`  | Blurple accent for both themes, home page glow, card hover, rounded asides and images, `<kbd>`, long-word wrapping.                                                                                                                                    |
+| `src/assets/`            | `logo.svg` (the robot from the README banner) and `console.png` (startup screenshot).                                                                                                                                                                  |
+| `public/`                | `favicon.svg` and `social-preview.png` (the `og:image`).                                                                                                                                                                                               |
+| `README.md`              | How to run, write and publish the site.                                                                                                                                                                                                                |
 
 ### `scripts/`
 
@@ -182,18 +183,20 @@ Loaded recursively. The first folder below `slash/` or `prefix/` is the category
 `/help`). Files directly in `slash/` or `prefix/` get the `General` category. Files and folders starting with `_` are
 skipped, so shared helpers can live next to commands.
 
-| File                       | Command                                                                                                                                  |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `slash/utility/ping.js`    | `/ping`: replies with `withResponse`, then edits in round trip and WebSocket latency. Cooldown 5 s.                                      |
-| `slash/utility/uptime.js`  | `/uptime`: `formatDuration(client.uptime)` and `client.readyAt`.                                                                         |
-| `slash/utility/help.js`    | `/help [command]`: list (`createSlashHelpEmbed`) or details (`createSlashCommandEmbed`). Autocomplete of visible command names (max 25). |
-| `slash/info/bot-info.js`   | `/bot-info`: `createBotInfoPayload` + `collectRefreshClicks` (refresh button for 60 s, only the caller can press it). Cooldown 10 s.     |
-| `slash/info/user-info.js`  | `/user-info [user]`: `createUserInfoPayload` with the chosen user (or the caller) and their member, if they are in the server.           |
-| `prefix/utility/ping.js`   | `?ping` (`latency`). Cooldown 5 s.                                                                                                       |
-| `prefix/utility/uptime.js` | `?uptime` (`botuptime`).                                                                                                                 |
-| `prefix/utility/help.js`   | `?help [command]` (`h`, `commands`). Unknown names are echoed without backticks and with `allowedMentions: { parse: [] }`.               |
-| `prefix/info/user-info.js` | `?user-info [@user]` (`ui`, `whois`): the user is read from the first argument (not any mention), defaulting to the author.              |
-| `prefix/info/bot-info.js`  | `?bot-info` (`bi`, `botinfo`), same refresh button as the slash version. Cooldown 10 s.                                                  |
+| File                        | Command                                                                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `slash/utility/ping.js`     | `/ping`: replies with `withResponse`, then edits in round trip and WebSocket latency. Cooldown 5 s.                                         |
+| `slash/utility/uptime.js`   | `/uptime`: `formatDuration(client.uptime)` and `client.readyAt`.                                                                            |
+| `slash/utility/help.js`     | `/help [command]`: list (`createSlashHelpEmbed`) or details (`createSlashCommandEmbed`). Autocomplete of visible command names (max 25).    |
+| `slash/info/bot-info.js`    | `/bot-info`: `createBotInfoPayload` + `collectRefreshClicks` (refresh button for 60 s, only the caller can press it). Cooldown 10 s.        |
+| `slash/info/server-info.js` | `/server-info` (servers only): owner, members, age, channels, roles and boosts of the server, or an ephemeral note if the bot is not in it. |
+| `slash/info/user-info.js`   | `/user-info [user]`: `createUserInfoPayload` with the chosen user (or the caller) and their member, if they are in the server.              |
+| `slash/info/avatar.js`      | `Avatar` (user context menu): replies with an embed showing the user's avatar at 1024px.                                                    |
+| `prefix/utility/ping.js`    | `?ping` (`latency`). Cooldown 5 s.                                                                                                          |
+| `prefix/utility/uptime.js`  | `?uptime` (`botuptime`).                                                                                                                    |
+| `prefix/utility/help.js`    | `?help [command]` (`h`, `commands`). Unknown names are echoed without backticks and with `allowedMentions: { parse: [] }`.                  |
+| `prefix/info/user-info.js`  | `?user-info [@user]` (`ui`, `whois`): the user is read from the first argument (not any mention), defaulting to the author.                 |
+| `prefix/info/bot-info.js`   | `?bot-info` (`bi`, `botinfo`), same refresh button as the slash version. Cooldown 10 s.                                                     |
 
 ### `src/events/`
 
@@ -229,6 +232,7 @@ client**.
 | `userInfo.js`       | `createUserInfoPayload(client, user, member, guildId)` builds the shared slash and prefix user profile; with a member, adds joined date, nickname and roles (`formatRoles`, max 15, without @everyone).                                                                                                                                                          |
 | `botInfo.js`        | `createBotInfoPayload` (embed + refresh button `bot-info:refresh`), `collectRefreshClicks({ message, userId, client, edit })`.                                                                                                                                                                                                                                   |
 | `uptime.js`         | `createUptimePayload(client)` builds the embed that `/uptime` and `?uptime` share.                                                                                                                                                                                                                                                                               |
+| `ping.js`           | `createPingEmbed(client, roundTrip)` builds the embed that `/ping` and `?ping` share.                                                                                                                                                                                                                                                                            |
 | `commandLogger.js`  | `logCommandUsage(client, { type, command, user, guild })`: console log, plus an embed in `logging.commandLogChannelId`. Pauses a channel that isn't a text channel or that Discord rejects (`DiscordAPIError`) until restart; never throws.                                                                                                                      |
 | `constants.js`      | `SNOWFLAKE_PATTERN` (17–20 digit Discord IDs).                                                                                                                                                                                                                                                                                                                   |
 | `cooldowns.js`      | `CooldownManager` (`consume(key, userId, ms, now)` → remaining ms or 0, `sweep(now)`, `size`), `checkCooldown(client, key, userId, seconds)` → cooldown message or `null`.                                                                                                                                                                                       |
@@ -270,6 +274,8 @@ Tests mirror `src/`: the test for `src/lib/format.js` is `test/lib/format.test.j
 | `lib/banner.test.js`               | figlet rendering, wrapping, the plain-text fallback and the printed summary.                                                                                   |
 | `lib/commandLogger.test.js`        | Log channel embeds with mentions disabled and escaping, pausing after Discord errors, retrying after network errors.                                           |
 | `lib/cooldowns.test.js`            | `CooldownManager.consume` and `sweep`.                                                                                                                         |
+| `lib/embeds.test.js`               | `createEmbed` colour and footer, `createNoticeEmbed` default red and custom colour.                                                                            |
+| `lib/files.test.js`                | `findJsFiles` (recursive, sorted, skips `_`, missing folder) and `getCategory`.                                                                                |
 | `lib/format.test.js`               | `formatDuration`, `truncate`, `joinLines`, `formatMessage`, `escapeCodeBlock`.                                                                                 |
 | `lib/logger.test.js`               | Output format, ordering, colours, error stacks, levels shared with children, `supportsColor`.                                                                  |
 | `lib/prefix.test.js`               | `parsePrefixCommand` and `getPrefixes`.                                                                                                                        |
@@ -362,7 +368,7 @@ module.exports = {
 | Add an event             | New file in `src/events/<category>/`. If it needs another gateway intent, add it in `src/client.js` and document it in `docs/events.md`.                                                                                                                                                     |
 | Add a `config.js` option | `src/config.js` (with a comment), a check in `src/lib/validateConfig.js`, a test in `test/lib/validateConfig.test.js`, and `docs/configuration.md`.                                                                                                                                          |
 | Add an env variable      | `parseEnv` in `src/env.js`, `.env.example`, `FIELDS` in `scripts/setup-env.js` if users should be asked, tests, `docs/configuration.md`, the README table.                                                                                                                                   |
-| Add a helper             | `src/lib/<name>.js` plus `test/lib/<name>.test.js`. Document it in `docs/commands.md` ("Useful helpers") if command authors should use it.                                                                                                                                                   |
+| Add a helper             | `src/lib/<name>.js` plus `test/lib/<name>.test.js`. Document it under "Useful helpers" in `docs/commands.md` and `website/src/content/docs/guides/commands.mdx` if command authors should use it.                                                                                            |
 | Add a Mongoose model     | `src/database/models/<Name>.js`. Check `isDatabaseConnected()` in commands that need it, since the database is optional.                                                                                                                                                                     |
 | Change behaviour         | Update tests, the relevant `docs/` guide, `README.md` if affected, and add a line under `## Unreleased` in `CHANGELOG.md`.                                                                                                                                                                   |
 | Cut a release            | Ask Claude Code to release (the `release` skill), or by hand: `npm run prepare-release <type>` on `develop`, commit it on `release/<version>`, pull request into `develop`, then a pull request from `develop` into `main` merged with a merge commit. See `docs/branching-and-releases.md`. |

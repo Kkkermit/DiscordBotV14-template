@@ -40,6 +40,13 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/266803699?v=4",
       "profile": "https://github.com/Kartikey22196",
       "contributions": ["code"]
+    },
+    {
+      "login": "OussamaBouali88",
+      "name": "OussamaBouali88",
+      "avatar_url": "https://avatars.githubusercontent.com/u/193348165?v=4",
+      "profile": "https://github.com/OussamaBouali88",
+      "contributions": ["code", "test", "doc"]
     }
   ]
 }

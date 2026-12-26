@@ -46,6 +46,10 @@ export default defineConfig({
 					items: ['extras/database', 'extras/docker'],
 				},
 				{
+					label: 'Guides',
+					items: ['guides/commands'],
+				},
+				{
 					label: 'Help',
 					items: ['help/troubleshooting', 'help/next-steps'],
 				},
