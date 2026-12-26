@@ -6,6 +6,18 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## 4.2.0 - 2026-12-26
+
+### Added
+
+- Look up yourself or a mentioned user with `?user-info`, `?ui` or `?whois`.
+- Show the bot's own version in `/bot-info` (and `?bot-info`), alongside the Node.js and discord.js versions.
+
+### Changed
+
+- Updated mongoose to 9.13.6, and the development tools (ESLint, Prettier, lint-staged, globals and
+  eslint-config-prettier) to their latest versions. The docs site uses sharp 0.35.6.
+
 ## 4.1.0 - 2026-11-26
 
 ### Added

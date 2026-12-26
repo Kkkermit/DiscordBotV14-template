@@ -9,6 +9,7 @@ const {
 	embedLength,
 } = require('discord.js');
 const { loadPrefixCommands, loadSlashCommands } = require('../../src/handlers/commandHandler');
+const { version: botVersion } = require('../../package.json');
 const {
 	DEVELOPER_ID,
 	GUILD_ID,
@@ -151,6 +152,21 @@ describe('slash commands', () => {
 		assert.match(embedOf(detail.replies[0]).fields[0].value, /right-click menu/);
 	});
 
+	it('/bot-info shows the bot version', needsSlash('bot-info'), async (t) => {
+		const client = createClient();
+		t.after(() => client.destroy());
+		const interaction = createInteraction('bot-info');
+
+		await client.slashCommands.get('bot-info').execute(interaction, client);
+		const fields = Object.fromEntries(
+			embedOf(interaction.replies[0]).fields.map(({ name, value }) => [name, value]),
+		);
+		assert.ok(
+			fields.Versions.includes(`Bot \`v${botVersion}\``),
+			`Versions should show the bot version, got: ${fields.Versions}`,
+		);
+	});
+
 	it('/bot-info can only be refreshed by the user who ran it', needsSlash('bot-info'), async (t) => {
 		const client = createClient();
 		t.after(() => client.destroy());
@@ -234,6 +250,55 @@ describe('slash commands', () => {
 });
 
 describe('prefix commands', () => {
+	it('user-info defaults to the author and registers both aliases', needsPrefix('user-info'), async (t) => {
+		const client = createClient();
+		t.after(() => client.destroy());
+		const message = createMessage('?user-info');
+		message.mentions = { users: new Collection(), members: new Collection() };
+		message.member.roles = { cache: new Collection() };
+		message.member.nickname = 'Caller';
+
+		await client.prefixCommands.get('user-info').execute(message, client, []);
+		const embed = embedOf(message.replies[0]);
+		assert.equal(embed.author.name, message.author.tag);
+		assert.equal(embed.fields.find((field) => field.name === 'Nickname').value, 'Caller');
+		assert.equal(client.prefixAliases.get('ui'), 'user-info');
+		assert.equal(client.prefixAliases.get('whois'), 'user-info');
+	});
+
+	it('user-info skips the bot prefix and uses the mentioned member', needsPrefix('user-info'), async (t) => {
+		const client = createClient();
+		t.after(() => client.destroy());
+		const target = createUser('100000000000000009', 'someone');
+		const message = createMessage(`<@${client.user.id}> user-info ${target}`);
+		message.mentions = {
+			users: new Collection([
+				[client.user.id, client.user],
+				[target.id, target],
+			]),
+			members: new Collection([[target.id, { nickname: 'Target', roles: { cache: new Collection() } }]]),
+		};
+
+		await client.prefixCommands.get('user-info').execute(message, client, [target.toString()]);
+		const embed = embedOf(message.replies[0]);
+		assert.equal(embed.author.name, 'someone');
+		assert.equal(embed.fields.find((field) => field.name === 'Nickname').value, 'Target');
+		assert.deepEqual(message.replies[0].allowedMentions, { parse: [] });
+	});
+
+	it('user-info omits server details for a missing member', needsPrefix('user-info'), async (t) => {
+		const client = createClient();
+		t.after(() => client.destroy());
+		const target = createUser('100000000000000009', 'outsider');
+		const message = createMessage(`?user-info ${target}`);
+		message.mentions = { users: new Collection([[target.id, target]]), members: new Collection() };
+
+		await client.prefixCommands.get('user-info').execute(message, client, [target.toString()]);
+		const embed = embedOf(message.replies[0]);
+		assert.equal(embed.author.name, 'outsider');
+		assert.ok(!embed.fields.some((field) => field.name === 'Nickname'));
+	});
+
 	for (const name of ['ping', 'uptime', 'help', 'bot-info']) {
 		it(`${name} replies with an embed`, needsPrefix(name), async (t) => {
 			const client = createClient();
