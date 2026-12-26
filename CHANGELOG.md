@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## 4.2.1 - 2026-12-26
+
 ### Added
 
 - A Contributors section in the README, kept up to date by the [All Contributors](https://allcontributors.org) bot
