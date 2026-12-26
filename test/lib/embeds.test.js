@@ -10,8 +10,8 @@ describe('createEmbed', () => {
 		t.after(() => client.destroy());
 
 		const embed = createEmbed(client);
-		assert.equal(embed.data.color, resolveColor('Blurple'));
-		assert.equal(embed.data.footer.text, 'TemplateBot • Developed by Kkermit');
+		assert.equal(embed.data.color, resolveColor(client.config.embedColor));
+		assert.equal(embed.data.footer.text, `${client.user.username} • Developed by ${client.config.developerName}`);
 	});
 });
 
