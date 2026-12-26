@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+### Changed
+
+- `/uptime` and `?uptime` build their embed in one place, `src/lib/uptime.js`.
+
 ## 4.2.1 - 2026-12-26
 
 ### Added
