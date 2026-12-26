@@ -299,6 +299,36 @@ describe('prefix commands', () => {
 		assert.ok(!embed.fields.some((field) => field.name === 'Nickname'));
 	});
 
+	it('user-info shows the bot when the bot is the user asked about', needsPrefix('user-info'), async (t) => {
+		const client = createClient();
+		t.after(() => client.destroy());
+		const message = createMessage(`?ui <@${client.user.id}>`);
+		message.mentions = {
+			users: new Collection([[client.user.id, client.user]]),
+			members: new Collection([[client.user.id, { nickname: null, roles: { cache: new Collection() } }]]),
+		};
+
+		await client.prefixCommands.get('user-info').execute(message, client, [`<@${client.user.id}>`]);
+		assert.equal(embedOf(message.replies[0]).author.name, 'TemplateBot');
+	});
+
+	it(
+		'user-info shows the author when their message is a reply that pings someone',
+		needsPrefix('user-info'),
+		async (t) => {
+			const client = createClient();
+			t.after(() => client.destroy());
+			// Discord counts the person you reply to as mentioned when the reply pings them.
+			const repliedTo = createUser('100000000000000008', 'replied-to');
+			const message = createMessage('?ui');
+			message.mentions = { users: new Collection([[repliedTo.id, repliedTo]]), members: new Collection() };
+			message.member.roles = { cache: new Collection() };
+
+			await client.prefixCommands.get('user-info').execute(message, client, []);
+			assert.equal(embedOf(message.replies[0]).author.name, message.author.tag);
+		},
+	);
+
 	for (const name of ['ping', 'uptime', 'help', 'bot-info']) {
 		it(`${name} replies with an embed`, needsPrefix(name), async (t) => {
 			const client = createClient();
