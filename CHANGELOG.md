@@ -6,6 +6,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+### Fixed
+
+- `?user-info @YourBot` shows the bot instead of you, and `?user-info` sent as a reply shows you instead of the person you
+  replied to. `?help user-info` now shows how to use it.
+
 ## 4.2.0 - 2026-12-26
 
 ### Added
