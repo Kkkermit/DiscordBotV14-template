@@ -10,6 +10,10 @@ All notable changes to this project are documented in this file. The format is b
 
 - An `Avatar` user context menu command that replies with an embed of the user's avatar.
 
+### Changed
+
+- `/ping` and `?ping` build their embed in one place, `src/lib/ping.js`.
+
 ## 4.2.2 - 2026-12-26
 
 ### Changed
