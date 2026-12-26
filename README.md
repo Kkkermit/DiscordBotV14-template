@@ -109,6 +109,7 @@ These commands are included, ready to change or delete:
 | `/ping`                     | `?ping` (`latency`)                 | Shows the round trip and WebSocket latency.        |
 | `/uptime`                   | `?uptime` (`botuptime`)             | Shows how long the bot has been online.            |
 | `/bot-info`                 | `?bot-info` (`bi`, `botinfo`)       | Bot statistics, with a refresh button.             |
+| `/server-info`              | —                                   | Information about the server.                      |
 | `/user-info`                | `?user-info` (`ui`, `whois`)        | Information about a user and their server profile. |
 | `Avatar` (right-click menu) | —                                   | Shows the user's avatar.                           |
 

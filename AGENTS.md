@@ -183,19 +183,20 @@ Loaded recursively. The first folder below `slash/` or `prefix/` is the category
 `/help`). Files directly in `slash/` or `prefix/` get the `General` category. Files and folders starting with `_` are
 skipped, so shared helpers can live next to commands.
 
-| File                       | Command                                                                                                                                  |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `slash/utility/ping.js`    | `/ping`: replies with `withResponse`, then edits in round trip and WebSocket latency. Cooldown 5 s.                                      |
-| `slash/utility/uptime.js`  | `/uptime`: `formatDuration(client.uptime)` and `client.readyAt`.                                                                         |
-| `slash/utility/help.js`    | `/help [command]`: list (`createSlashHelpEmbed`) or details (`createSlashCommandEmbed`). Autocomplete of visible command names (max 25). |
-| `slash/info/bot-info.js`   | `/bot-info`: `createBotInfoPayload` + `collectRefreshClicks` (refresh button for 60 s, only the caller can press it). Cooldown 10 s.     |
-| `slash/info/user-info.js`  | `/user-info [user]`: `createUserInfoPayload` with the chosen user (or the caller) and their member, if they are in the server.           |
-| `slash/info/avatar.js`     | `Avatar` (user context menu): replies with an embed showing the user's avatar at 1024px.                                                 |
-| `prefix/utility/ping.js`   | `?ping` (`latency`). Cooldown 5 s.                                                                                                       |
-| `prefix/utility/uptime.js` | `?uptime` (`botuptime`).                                                                                                                 |
-| `prefix/utility/help.js`   | `?help [command]` (`h`, `commands`). Unknown names are echoed without backticks and with `allowedMentions: { parse: [] }`.               |
-| `prefix/info/user-info.js` | `?user-info [@user]` (`ui`, `whois`): the user is read from the first argument (not any mention), defaulting to the author.              |
-| `prefix/info/bot-info.js`  | `?bot-info` (`bi`, `botinfo`), same refresh button as the slash version. Cooldown 10 s.                                                  |
+| File                        | Command                                                                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `slash/utility/ping.js`     | `/ping`: replies with `withResponse`, then edits in round trip and WebSocket latency. Cooldown 5 s.                                         |
+| `slash/utility/uptime.js`   | `/uptime`: `formatDuration(client.uptime)` and `client.readyAt`.                                                                            |
+| `slash/utility/help.js`     | `/help [command]`: list (`createSlashHelpEmbed`) or details (`createSlashCommandEmbed`). Autocomplete of visible command names (max 25).    |
+| `slash/info/bot-info.js`    | `/bot-info`: `createBotInfoPayload` + `collectRefreshClicks` (refresh button for 60 s, only the caller can press it). Cooldown 10 s.        |
+| `slash/info/server-info.js` | `/server-info` (servers only): owner, members, age, channels, roles and boosts of the server, or an ephemeral note if the bot is not in it. |
+| `slash/info/user-info.js`   | `/user-info [user]`: `createUserInfoPayload` with the chosen user (or the caller) and their member, if they are in the server.              |
+| `slash/info/avatar.js`      | `Avatar` (user context menu): replies with an embed showing the user's avatar at 1024px.                                                    |
+| `prefix/utility/ping.js`    | `?ping` (`latency`). Cooldown 5 s.                                                                                                          |
+| `prefix/utility/uptime.js`  | `?uptime` (`botuptime`).                                                                                                                    |
+| `prefix/utility/help.js`    | `?help [command]` (`h`, `commands`). Unknown names are echoed without backticks and with `allowedMentions: { parse: [] }`.                  |
+| `prefix/info/user-info.js`  | `?user-info [@user]` (`ui`, `whois`): the user is read from the first argument (not any mention), defaulting to the author.                 |
+| `prefix/info/bot-info.js`   | `?bot-info` (`bi`, `botinfo`), same refresh button as the slash version. Cooldown 10 s.                                                     |
 
 ### `src/events/`
 
