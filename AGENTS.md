@@ -263,6 +263,7 @@ Tests mirror `src/`: the test for `src/lib/format.js` is `test/lib/format.test.j
 | `startup.test.js`                  | Runs `src/index.js` as a child process with invalid environment variables and checks the messages.                                                             |
 | `env.test.js`                      | `parseEnv` and `loadEnvFile`.                                                                                                                                  |
 | `commands/bundled.test.js`         | Runs every bundled command against fakes, including `/help` limits and the refresh button. A removed command's tests are skipped (`needsSlash`/`needsPrefix`). |
+| `database/connection.test.js`      | `connectDatabase` options and listeners (added once, only after a successful connection), `disconnectDatabase`, `isDatabaseConnected`. No MongoDB is needed.   |
 | `events/interactionCreate.test.js` | Slash routing, unknown commands, `developerOnly`, cooldowns, `followUp` after errors, autocomplete guard and errors.                                           |
 | `events/messageCreate.test.js`     | Arguments, aliases and mention prefix, ignored senders, unknown-command hints, notice throttling, permissions, `args`, cooldowns, errors.                      |
 | `events/mention.test.js`           | The mention reply and when it stays quiet.                                                                                                                     |
@@ -399,11 +400,12 @@ Patterns used in the suite:
 - Temporary folders (`fs.mkdtempSync`) with fixture files to test the loaders; clean up with `t.after`.
 - `t.mock.timers.enable({ apis: ['setInterval'] })` for presence rotation; `t.mock.method(process, 'exit')` for
   shutdown; a replaced `client.application.commands.set` for registration; an injected `fetch` for the update checker.
+- `t.mock.method(mongoose, 'connect')` and mongoose's own `readyState` setter test the database connection without a
+  MongoDB server.
 - `test/startup.test.js` sets environment variables to `''` so a developer's own `.env` can't fill them in.
 - Never call the real Discord API or require network access in tests.
 
-`npm run test:coverage` must stay above the thresholds in `package.json`. `src/database/connection.js` is the least
-covered module, because testing it needs a real MongoDB server.
+`npm run test:coverage` must stay above the thresholds in `package.json`.
 
 ## CI/CD and releases
 
