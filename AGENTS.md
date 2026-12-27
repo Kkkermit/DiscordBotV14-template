@@ -400,11 +400,12 @@ Patterns used in the suite:
 - Temporary folders (`fs.mkdtempSync`) with fixture files to test the loaders; clean up with `t.after`.
 - `t.mock.timers.enable({ apis: ['setInterval'] })` for presence rotation; `t.mock.method(process, 'exit')` for
   shutdown; a replaced `client.application.commands.set` for registration; an injected `fetch` for the update checker.
+- `t.mock.method(mongoose, 'connect')` and mongoose's own `readyState` setter test the database connection without a
+  MongoDB server.
 - `test/startup.test.js` sets environment variables to `''` so a developer's own `.env` can't fill them in.
 - Never call the real Discord API or require network access in tests.
 
-`npm run test:coverage` must stay above the thresholds in `package.json`. `src/database/connection.js` is the least
-covered module, because testing it needs a real MongoDB server.
+`npm run test:coverage` must stay above the thresholds in `package.json`.
 
 ## CI/CD and releases
 
