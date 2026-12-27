@@ -263,6 +263,7 @@ Tests mirror `src/`: the test for `src/lib/format.js` is `test/lib/format.test.j
 | `startup.test.js`                  | Runs `src/index.js` as a child process with invalid environment variables and checks the messages.                                                             |
 | `env.test.js`                      | `parseEnv` and `loadEnvFile`.                                                                                                                                  |
 | `commands/bundled.test.js`         | Runs every bundled command against fakes, including `/help` limits and the refresh button. A removed command's tests are skipped (`needsSlash`/`needsPrefix`). |
+| `database/connection.test.js`      | `connectDatabase` options and listeners (added once, only after a successful connection), `disconnectDatabase`, `isDatabaseConnected`. No MongoDB is needed.   |
 | `events/interactionCreate.test.js` | Slash routing, unknown commands, `developerOnly`, cooldowns, `followUp` after errors, autocomplete guard and errors.                                           |
 | `events/messageCreate.test.js`     | Arguments, aliases and mention prefix, ignored senders, unknown-command hints, notice throttling, permissions, `args`, cooldowns, errors.                      |
 | `events/mention.test.js`           | The mention reply and when it stays quiet.                                                                                                                     |
