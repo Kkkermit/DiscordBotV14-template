@@ -6,9 +6,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## 4.4.0 - 2026-12-27
+
 ### Added
 
-- Tests for `src/database/connection.js` that run without a MongoDB server (#8).
+- Tests for `src/database/connection.js` that run without a MongoDB server (#53, by Kartikey22196).
 
 ## 4.3.0 - 2026-12-26
 
