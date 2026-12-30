@@ -40,7 +40,7 @@
 		"prepare": "husky || true"
 	},
 	"dependencies": {
-		"discord.js": "^14.28.1",
+		"discord.js": "^14.29.0",
 		"figlet": "^1.13.0",
 		"mongoose": "^9.13.6"
 	},
