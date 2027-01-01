@@ -12,8 +12,8 @@
 		"node": ">=24.0.0"
 	},
 	"dependencies": {
-		"@astrojs/starlight": "^0.43.2",
-		"astro": "^7.4.13",
+		"@astrojs/starlight": "^0.43.4",
+		"astro": "^7.5.4",
 		"sharp": "^0.35.6"
 	}
 }
